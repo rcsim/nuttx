@@ -300,6 +300,16 @@ config ARCH_BOARD_XG24_EK2703A
 		(Cortex-M33, 1536 KB flash, 256 KB RAM), an on-board J-Link
 		debugger with a virtual COM port, two LEDs and two buttons.
 
+config ARCH_BOARD_XIAO_MG24
+	bool "Seeed Studio XIAO MG24"
+	depends on ARCH_CHIP_EFR32MG24B220F1536IM48
+	select ARCH_HAVE_LEDS
+	---help---
+		This option selects the Seeed Studio XIAO MG24 with an
+		EFR32MG24B220F1536IM48 (Cortex-M33, 1536 KB flash, 256 KB RAM),
+		an on-board SAMD11 CMSIS-DAP debugger with a USB serial port and
+		one user LED.
+
 config ARCH_BOARD_EKKLM3S9B96
 	bool "TI/Stellaris EKK-LM3S9B96"
 	depends on ARCH_CHIP_LM3S9B96
@@ -4285,6 +4295,7 @@ config ARCH_BOARD
 	default "efm32-g8xx-stk"               if ARCH_BOARD_EFM32G8XXSTK
 	default "efm32gg-stk3700"              if ARCH_BOARD_EFM32GG_STK3700
 	default "xg24-ek2703a"                 if ARCH_BOARD_XG24_EK2703A
+	default "xiao-mg24"                    if ARCH_BOARD_XIAO_MG24
 	default "ekk-lm3s9b96"                 if ARCH_BOARD_EKKLM3S9B96
 	default "elegoo-mega2560r3"            if ARCH_BOARD_ELEGOO_MEGA2560R3
 	default "emw3162"                      if ARCH_BOARD_EMW3162
@@ -4772,6 +4783,9 @@ source "boards/arm/efm32/efm32gg-stk3700/Kconfig"
 endif
 if ARCH_BOARD_XG24_EK2703A
 source "boards/arm/efr32/xg24-ek2703a/Kconfig"
+endif
+if ARCH_BOARD_XIAO_MG24
+source "boards/arm/efr32/xiao-mg24/Kconfig"
 endif
 if ARCH_BOARD_OLIMEX_EFM32G880F128_STK
 source "boards/arm/efm32/olimex-efm32g880f128-stk/Kconfig"
