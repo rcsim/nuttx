@@ -24,6 +24,7 @@ Supported chips
 Chip                     Package   Flash    RAM     Radio
 ======================== ========= ======== ======= =========
 EFR32MG24B210F1536IM48   QFN48     1536 KB  256 KB  +10 dBm
+EFR32MG24B220F1536IM48   QFN48     1536 KB  256 KB  +19.5 dBm
 ======================== ========= ======== ======= =========
 
 Clocks
