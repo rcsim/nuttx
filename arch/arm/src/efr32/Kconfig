@@ -35,6 +35,14 @@ config ARCH_CHIP_EFR32MG24B210F1536IM48
 		1536 KB flash, 256 KB RAM, +10 dBm 2.4 GHz radio.
 		Chip used on the xG24-EK2703A Explorer Kit.
 
+config ARCH_CHIP_EFR32MG24B220F1536IM48
+	bool "EFR32MG24B220F1536IM48"
+	select EFR32_EFR32MG24
+	---help---
+		EFR32MG24 Cortex-M33 at up to 78 MHz, QFN48 package,
+		1536 KB flash, 256 KB RAM, +19.5 dBm 2.4 GHz radio.
+		Chip used on the Seeed Studio XIAO MG24.
+
 endchoice # EFR32 Chip Selection
 
 config EFR32_EFR32MG24
