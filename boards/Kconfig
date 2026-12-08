@@ -2685,6 +2685,17 @@ config ARCH_BOARD_RX65N_GRROSE
 		This is a port of the renesas RX65N on the Renesas RX65N board.
 		STATUS:  Work has just began on this port.
 
+config ARCH_BOARD_EK_RX671
+	bool "Renesas EK-RX671"
+	depends on ARCH_CHIP_R5F5671EHDFB
+	select ARCH_HAVE_LEDS
+	select ARCH_HAVE_BUTTONS
+	select ARCH_HAVE_IRQBUTTONS
+	---help---
+		Renesas EK-RX671 evaluation kit with the RX671 (R5F5671EHDFB,
+		RXv3 core, 2 MB flash, 384 KB RAM).  Console on SCI6 through the
+		on-board USB serial converter (J27).
+
 config ARCH_BOARD_RV32M1_VEGA
 	bool "RV32M1 VEGA board"
 	depends on ARCH_CHIP_RV32M1
@@ -4550,6 +4561,7 @@ config ARCH_BOARD
 	default "rx65n-rsk1mb"                 if ARCH_BOARD_RX65N_RSK1MB
 	default "rx65n-rsk2mb"                 if ARCH_BOARD_RX65N_RSK2MB
 	default "rx65n-grrose"                 if ARCH_BOARD_RX65N_GRROSE
+	default "ek-rx671"                     if ARCH_BOARD_EK_RX671
 	default "s32k118evb"                   if ARCH_BOARD_S32K118EVB
 	default "s32k144evb"                   if ARCH_BOARD_S32K144EVB
 	default "rddrone-bms772"               if ARCH_BOARD_RDDRONE_BMS772
