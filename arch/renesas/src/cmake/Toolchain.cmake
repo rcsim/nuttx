@@ -48,6 +48,16 @@ set(CMAKE_C_ARCHIVE_CREATE "<CMAKE_AR> rcs <TARGET> <LINK_FLAGS> <OBJECTS>")
 set(CMAKE_CXX_ARCHIVE_CREATE "<CMAKE_AR> rcs <TARGET> <LINK_FLAGS> <OBJECTS>")
 set(CMAKE_ASM_ARCHIVE_CREATE "<CMAKE_AR> rcs <TARGET> <LINK_FLAGS> <OBJECTS>")
 
+# Core flags, the same at compile and link time so that the matching multilib
+# (libgcc) is selected.  Only the RX cores with a CMake build are listed.
+
+if(CONFIG_ARCH_RX_V3)
+  set(PLATFORM_FLAGS -misa=v3)
+endif()
+
+add_compile_options(${PLATFORM_FLAGS})
+add_link_options(${PLATFORM_FLAGS})
+
 # Architecture flags, as in the boards' scripts/Make.defs
 
 add_compile_options(-fno-common)

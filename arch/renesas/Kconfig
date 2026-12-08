@@ -66,6 +66,13 @@ config ARCH_CHIP_R5F565NEHDFP
 	---help---
 		Renesas RX65N on GR-ROSE
 
+config ARCH_CHIP_R5F5671EHDFB
+	bool "R5F5671EHDFB"
+	select ARCH_RX671
+	---help---
+		Renesas RX671 (RXv3 core), 2 MB code flash, 384 KB RAM,
+		144-pin LFQFP (EK-RX671)
+
 config ARCH_CHIP_RENESAS_CUSTOM
 	bool "Custom Renesas chip"
 	select ARCH_CHIP_CUSTOM
@@ -98,6 +105,11 @@ config ARCH_RX65N
 	default n
 	select ARCH_RENESAS_RX
 
+config ARCH_RX671
+	bool
+	default n
+	select ARCH_RX_V3
+
 config ARCH_RX65N_RSK1MB
 	bool
 	default n
@@ -121,11 +133,13 @@ config ARCH_CHIP
 	string
 	default "sh1"		if ARCH_SH1
 	default "m16c"		if ARCH_M16C
+	default "rx671"		if ARCH_RX671
 	default "rx65n"		if ARCH_RENESAS_RX
 
 source "arch/renesas/src/common/Kconfig"
 source "arch/renesas/src/m16c/Kconfig"
 source "arch/renesas/src/sh1/Kconfig"
 source "arch/renesas/src/rx65n/Kconfig"
+source "arch/renesas/src/rx671/Kconfig"
 
 endif # ARCH_RENESAS
