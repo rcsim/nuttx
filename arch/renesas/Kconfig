@@ -85,6 +85,14 @@ config ARCH_RENESAS_RX
 	select CYGWIN_WINTOOL if WINDOWS_CYGWIN
 	select LIBC_ATOMIC_IRQ
 
+config ARCH_RX_V3
+	bool
+	default n
+	select ARCH_RENESAS_RX
+	---help---
+		RXv3 CPU core.  It uses the RX core code shared in src/rx and is
+		built with -misa=v3, without the double-precision FPU.
+
 config ARCH_RX65N
 	bool
 	default n
